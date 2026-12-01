@@ -58,7 +58,38 @@ func part2(lines []string) int {
 }
 EOF
 
+cat > "$target/main_test.go" <<'EOF'
+package main
+
+import (
+	"strings"
+	"testing"
+)
+
+// Paste the example input between the backticks, without indenting its lines.
+const exampleInput = `
+`
+
+func TestPart1(t *testing.T) {
+	lines := strings.Split(strings.Trim(exampleInput, "\n"), "\n")
+	want := 0 // TODO: Set the expected answer for part 1.
+
+	if got := part1(lines); got != want {
+		t.Errorf("part1() = %v, want %v", got, want)
+	}
+}
+
+func TestPart2(t *testing.T) {
+	lines := strings.Split(strings.Trim(exampleInput, "\n"), "\n")
+	want := 0 // TODO: Set the expected answer for part 2.
+
+	if got := part2(lines); got != want {
+		t.Errorf("part2() = %v, want %v", got, want)
+	}
+}
+EOF
+
 # Create the input if absent, but never truncate an existing puzzle input.
 touch "inputs/day$day.txt"
-gofmt -w "$target/main.go"
-printf 'Created %s/main.go\nInput: inputs/day%s.txt\nRun: make run DAY=%s\n' "$target" "$day" "$day"
+gofmt -w "$target/main.go" "$target/main_test.go"
+printf 'Created %s/main.go and main_test.go\nInput: inputs/day%s.txt\nRun: make run DAY=%s\nTest: go test ./cmd/day%s\n' "$target" "$day" "$day" "$day"

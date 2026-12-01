@@ -8,7 +8,8 @@ so no `go.sum` is needed.
 
 ```text
 cmd/
-  day01/main.go       # Each day is an independent package main
+  dayXX/main.go       # Each day is an independent package main
+  dayXX/main_test.go  # Example-input tests generated for new days
 utils/
   input.go           # Shared input helpers
 inputs/              # Private puzzle inputs; gitignored
@@ -26,7 +27,10 @@ put your puzzle input in `inputs/day01.txt`.
 ```sh
 make new DAY=02
 # Paste your input into inputs/day02.txt.
+# Paste the example into exampleInput in cmd/day02/main_test.go.
+# Set want inside TestPart1 and TestPart2 to the expected answers.
 # Implement part1 and part2 in cmd/day02/main.go.
+go test ./cmd/day02
 make run DAY=02
 ```
 
@@ -64,7 +68,15 @@ Import `github.com/gshipilov/advent-of-code/2026/utils` from any day:
 
 Add other reusable functions to `utils/`. Each starter separates input/output
 from `part1(lines []string) int` and `part2(lines []string) int` so you can test
-each part independently in `cmd/dayXX/main_test.go`. Change their signatures as needed.
+each part independently in the generated `cmd/dayXX/main_test.go`. Change their
+signatures as needed.
+
+The test file includes a shared raw multiline string, `exampleInput`, and separate
+`TestPart1` and `TestPart2` tests. Paste the example between the backticks without
+indenting it, and replace the placeholder `want := 0` inside each test. Each test
+splits the example into a fresh slice of lines, trimming surrounding newlines but
+preserving spaces and internal blank lines. If part 2 uses a different example,
+define a separate multiline string for that test.
 
 ## Development
 
