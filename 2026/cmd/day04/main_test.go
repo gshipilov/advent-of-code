@@ -1,0 +1,50 @@
+package main
+
+import (
+	"strings"
+	"testing"
+)
+
+const p1Example = `
+rgbrgbrgbr
+?rv
+o??v???y
+??bg?v??
+??b?????
+???
+`
+
+func TestPart1(t *testing.T) {
+	lines := strings.Split(strings.Trim(p1Example, "\n"), "\n")
+	want := 16
+
+	if got := part1(lines); got != want {
+		t.Errorf("part1() = %v, want %v", got, want)
+	}
+}
+
+const p2Example = `
+rro??
+?g
+?g???
+??r?????
+??g?
+??
+yy?v?o
+???v
+b?g??
+?y??v?or
+????r?o
+??
+?????
+?r??v?r
+`
+
+func TestPart2(t *testing.T) {
+	lines := strings.Split(strings.Trim(p2Example, "\n"), "\n")
+	want := 16
+
+	if got := part2(lines); got != want {
+		t.Errorf("part2() = %v, want %v", got, want)
+	}
+}
