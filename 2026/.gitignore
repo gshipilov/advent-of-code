@@ -1,3 +1,4 @@
 /inputs/
 /bin/
 /coverage.out
+/.local/go-z3/
